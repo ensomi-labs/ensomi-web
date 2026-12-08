@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Ensomi Labs
+
 import { strToU8, zipSync, type Zippable } from 'fflate';
 
 /** The `.osz` downloads, named by their content.

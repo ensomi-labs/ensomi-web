@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Ensomi Labs
+
 /**
  * Browser fallback decoder for codecs the Wasm runtime's Symphonia decoder does not carry (such as Opus in `.opus`,
  * `.ogg`, `.webm` or `.mp4`). Decodes at the file's own sample rate, read from its header, so that WebAudio only

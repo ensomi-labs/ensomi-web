@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Ensomi Labs
+
 import { ControlStatus, GenerationPhase, type AudioInfo, type GenerateChartRequest, type GenerationResult, type ModelCapabilities, type SectionRequest } from '@ensomi/runtime';
 import { decodeSong } from './audio.js';
 import { KINDS, activeSectionControls, songMetadata, songStem, syncCapabilities, type SectionDraft } from './form.js';

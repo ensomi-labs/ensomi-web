@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Ensomi Labs
+
 import type { ChartObject } from '@ensomi/runtime';
 
 const SECTION_MS = 400, DECAY_WEIGHT = 0.9, INDIVIDUAL_DECAY = 0.125, OVERALL_DECAY = 0.3, RELEASE_THRESHOLD = 30, MULTIPLIER = 0.018;

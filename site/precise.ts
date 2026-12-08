@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Ensomi Labs
+
 /** Precise difficulty: makes several charts and keeps the one whose measured star is closest to the star asked for.
  *
  * The runtime generates once per request and seed, and a chart can come out easier or harder than its request. This

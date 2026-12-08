@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Ensomi Labs
+
 import { ControlStatus, PatternKind, type ModelCapabilities } from '@ensomi/runtime';
 
 export const KINDS: Record<string, PatternKind | 'star'> = {

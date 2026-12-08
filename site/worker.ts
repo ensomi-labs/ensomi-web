@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Ensomi Labs
+
 import { ChartScheduler, GenerationPhase, decodeAudioBytes, decodeAudioWav, loadModels, localFilesSource, prepare, urlSource, type FileSource, type GenerateChartRequest, type GenerationResult, type Models, type Prepared } from '@ensomi/runtime';
 import { PRECISE, precise } from './precise.js';
 import { maniaStar } from './star.js';

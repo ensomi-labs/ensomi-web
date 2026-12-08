@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Ensomi Labs
+
 /** The generator's messages in English, Japanese and Simplified Chinese. Each page (/, /ja/, /zh/) carries its own
  * static text; this picks the messages for the page's `lang`. Notes on controls come from the model and stay English. */
 const en = {

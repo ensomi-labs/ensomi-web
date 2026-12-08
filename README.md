@@ -50,4 +50,4 @@ The workflow needs two repository secrets: `CLOUDFLARE_API_TOKEN`, a token with 
 
 ## Licences
 
-The site's code and content are MIT (`LICENSE`, copyright Ensomi Labs). `@ensomi/runtime` is Apache-2.0 under its own licence, shipped in its npm package (with Symphonia under MPL-2.0 in `licenses/symphonia/LICENSE`, source at <https://github.com/pdeljanov/Symphonia>), and so are the runtime's checks and browser tests in `packages/runtime/` (`packages/runtime/LICENSE`). ONNX Runtime Web is MIT. The model's licence is on its [Hugging Face card](https://huggingface.co/sed-i/ensomi-r2).
+The site's code is Apache-2.0 (`LICENSE`, `NOTICE`, copyright 2026 Ensomi Labs), and original site text and documentation content are CC-BY-4.0. `@ensomi/runtime` is Apache-2.0 under its own licence, shipped in its npm package (with Symphonia under MPL-2.0 in `licenses/symphonia/LICENSE`, source at <https://github.com/pdeljanov/Symphonia>), and so are the runtime's checks and browser tests in `packages/runtime/` (`packages/runtime/LICENSE`). ONNX Runtime Web is MIT. The model's licence is on its [Hugging Face card](https://huggingface.co/sed-i/ensomi-r2).
