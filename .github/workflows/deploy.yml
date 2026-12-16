@@ -10,6 +10,11 @@ concurrency:
   group: deploy-production
   cancel-in-progress: false
 
+env:
+  npm_config_audit: "false"
+  npm_config_fund: "false"
+  npm_config_prefer_offline: "true"
+
 jobs:
   checks:
     if: github.ref == 'refs/heads/main'
@@ -21,11 +26,27 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run typecheck:site
-      - run: npm run typecheck
-      - run: npm run build:site
-      - run: npm run check:pages
-      - run: npm run test:site
+      - name: Run checks
+        run: |
+          log_dir="$(mktemp -d)"
+          trap 'rm -rf "$log_dir"' EXIT
+          status=0
+
+          npm run typecheck:site >"$log_dir/0.log" 2>&1 & pid0=$!
+          npm run typecheck      >"$log_dir/1.log" 2>&1 & pid1=$!
+          npm run build:site     >"$log_dir/2.log" 2>&1 & pid2=$!
+
+          if ! wait "$pid2"; then status=1; fi
+
+          npm run check:pages    >"$log_dir/3.log" 2>&1 & pid3=$!
+          npm run test:site      >"$log_dir/4.log" 2>&1 & pid4=$!
+
+          for pid in "$pid0" "$pid1" "$pid3" "$pid4"; do
+            if ! wait "$pid"; then status=1; fi
+          done
+
+          cat "$log_dir/0.log" "$log_dir/1.log" "$log_dir/2.log" "$log_dir/3.log" "$log_dir/4.log"
+          exit "$status"
 
   deploy:
     needs: checks
