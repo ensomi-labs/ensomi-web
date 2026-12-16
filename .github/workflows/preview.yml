@@ -16,6 +16,9 @@ concurrency:
 
 env:
   PR_NUMBER: ${{ github.event.pull_request.number }}
+  npm_config_audit: "false"
+  npm_config_fund: "false"
+  npm_config_prefer_offline: "true"
 
 jobs:
   deploy:
