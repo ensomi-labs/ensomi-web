@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>研究 — ensomi</title>
+<link rel="canonical" href="https://ensomi.app/zh/research/">
+<meta name="description" content="ensomi 关于精细节奏理解、人机交互打轴与谱面生成的研究笔记、设计复盘与版本报告。">
+<meta name="theme-color" content="#1c1525">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="研究 — ensomi">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ensomi">
+<meta property="og:description" content="ensomi 关于精细节奏理解、人机交互打轴与谱面生成的研究笔记、设计复盘与版本报告。">
+<meta property="og:image" content="https://ensomi.app/img/icon.webp">
+<meta property="og:url" content="https://ensomi.app/zh/research/">
+<link rel="alternate" hreflang="en" href="https://ensomi.app/research/">
+<link rel="alternate" hreflang="zh-CN" href="https://ensomi.app/zh/research/">
+<link rel="alternate" hreflang="x-default" href="https://ensomi.app/research/">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="hero-band">
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="/zh/"><img src="/mark.png" width="36" height="36" alt="">ensomi</a>
+      <nav class="page-nav" aria-label="页面导航">
+        <a href="/zh/">生成器</a>
+        <a href="#notes">研究笔记</a>
+        <a href="#reports">报告与说明</a>
+      </nav>
+      <div class="icons">
+        <a class="icon-link hf" href="https://huggingface.co/sed-i/ensomi-r2" aria-label="Hugging Face 上的模型" title="Hugging Face"></a>
+        <a class="icon-link gh" href="https://github.com/ensomi-labs" aria-label="GitHub 上的 ensomi-labs" title="GitHub"></a>
+        <button class="icon-link lang" type="button" popovertarget="lang-menu" aria-label="语言" title="语言"></button>
+        <nav class="langs" id="lang-menu" aria-label="语言" popover>
+          <a href="/research/" hreflang="en" lang="en">English</a>
+          <a href="/zh/research/" hreflang="zh-CN" lang="zh-CN" aria-current="page">中文</a>
+        </nav>
+      </div>
+    </header>
+    <div class="doc-hero">
+      <p class="eyebrow">研究</p>
+      <h1>研究笔记与报告</h1>
+      <p class="lede">关于节奏理解、人机交互时间轴以及 ensomi 背后模型的开放记录。</p>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <main id="main" class="doc">
+    <section id="notes">
+      <h2>研究笔记</h2>
+      <ul class="note-list">
+        <li>
+          <p class="eyebrow">N1 · 节奏理解 · <time datetime="2026-12-23">2026-12-23</time></p>
+          <h3><a href="/zh/research/why-rhythm-is-harder-than-beat-tracking/">为什么理解节奏比 Beat Tracking 难，以及为什么 AI Agent 救不了它</a></h3>
+          <p>从音游采音与真实母带音频出发，拆解精细节奏结构识别为什么远难于传统 Beat Tracking、人机交互契约与匿名声部节奏语法 IR 的设计、人耳听觉的三个时间尺度与盲区，以及和 AI Agent 一起做音频科研的反复失败如何把 ensomi 推向原生 JEPA 与可验证 RL。</p>
+          <p class="note-meta"><span>作者 s3d-i</span><span>提供中文与 <a href="/research/why-rhythm-is-harder-than-beat-tracking/" hreflang="en" lang="en">English</a> 版本</span></p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="reports">
+      <h2>版本报告与公开说明</h2>
+      <ul class="note-list">
+        <li>
+          <p class="eyebrow">R2 · 系统报告</p>
+          <h3><a href="https://github.com/ensomi-labs/ensomi-model/blob/main/docs/research/r2_system.md">ensomi R2 系统报告（英文）↗</a></h3>
+          <p>R2 <code>r2-1.0.1</code> 的系统架构、时间轴对齐、行模型与配置模型、可玩性校准及评测记录（位于 GitHub）。</p>
+        </li>
+        <li>
+          <p class="eyebrow">R2 · 数据来源</p>
+          <h3><a href="/zh/data-provenance/">R2 的数据从何而来</a></h3>
+          <p>R2 1.0 和 1.0.1 用了哪些谱面和音乐、用来做什么，审计能说明什么，我们未来的数据政策，以及如何申请更正。</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>ensomi 研究。<a href="/zh/">生成器</a> · <a href="https://huggingface.co/sed-i/ensomi-r2">模型</a> · <a href="https://github.com/ensomi-labs">ensomi-labs</a> · <a href="/zh/data-provenance/">数据来源</a></p>
+  </footer>
+</div>
+</body>
+</html>

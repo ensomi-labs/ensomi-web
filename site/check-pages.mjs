@@ -7,10 +7,18 @@ const read = path => readFileSync(new URL(`../public/${path}`, import.meta.url),
 const ids = html => [...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
 const statement = html => [/<h1[^>]*>([\s\S]*?)<\/h1>/, /<p class="jp" lang="ja">([\s\S]*?)<\/p>/].map(re => html.match(re)?.[1]);
 
+const pages = [
+    { english: 'index.html', langs: ['ja', 'zh'], hasStatement: true },
+    { english: 'data-provenance/index.html', langs: ['ja', 'zh'], hasStatement: false },
+    { english: 'research/index.html', langs: ['zh'], hasStatement: false },
+    { english: 'research/why-rhythm-is-harder-than-beat-tracking/index.html', langs: ['zh'], hasStatement: false },
+];
+
 let failed = false;
-for (const [english, hasStatement] of [['index.html', true], ['data-provenance/index.html', false]]) {
+for (const { english, langs, hasStatement } of pages) {
     const en = read(english);
-    for (const path of [`ja/${english}`, `zh/${english}`]) {
+    for (const lang of langs) {
+        const path = `${lang}/${english}`;
         const page = read(path), problems = [];
         if (ids(page).join() !== ids(en).join()) problems.push(`ids differ from ${english}: ${ids(page).filter((id, i) => id !== ids(en)[i]).slice(0, 5).join(', ')}`);
         if (hasStatement && statement(page).join() !== statement(en).join()) problems.push(`the statement or its Japanese line differs from ${english}`);

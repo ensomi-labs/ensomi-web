@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why rhythm is harder than beat tracking, and why AI agents can't save it — ensomi</title>
+<link rel="canonical" href="https://ensomi.app/research/why-rhythm-is-harder-than-beat-tracking/">
+<meta name="description" content="Why fine-grained rhythm understanding in real mastered music breaks beat trackers, audio foundation models, and AI agent workflows—and how human auditory perception, an interactive HITL contract, and a canonical anonymous-voice grammar point toward native JEPA and verifiable RL.">
+<meta name="theme-color" content="#1c1525">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Why rhythm is harder than beat tracking, and why AI agents can't save it">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ensomi">
+<meta property="og:description" content="Why fine-grained rhythm understanding in real mastered music breaks beat trackers, audio foundation models, and AI agent workflows—and how human auditory perception, an interactive HITL contract, and a canonical anonymous-voice grammar point toward native JEPA and verifiable RL.">
+<meta property="og:image" content="https://ensomi.app/img/icon.webp">
+<meta property="og:url" content="https://ensomi.app/research/why-rhythm-is-harder-than-beat-tracking/">
+<meta property="article:published_time" content="2026-12-23">
+<link rel="alternate" hreflang="en" href="https://ensomi.app/research/why-rhythm-is-harder-than-beat-tracking/">
+<link rel="alternate" hreflang="zh-CN" href="https://ensomi.app/zh/research/why-rhythm-is-harder-than-beat-tracking/">
+<link rel="alternate" hreflang="x-default" href="https://ensomi.app/research/why-rhythm-is-harder-than-beat-tracking/">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Why rhythm is harder than beat tracking, and why AI agents can't save it",
+  "description": "Why fine-grained rhythm understanding in real mastered music breaks beat trackers, audio foundation models, and AI agent workflows—and how human auditory perception, an interactive HITL contract, and a canonical anonymous-voice grammar point toward native JEPA and verifiable RL.",
+  "author": {
+    "@type": "Person",
+    "name": "s3d-i"
+  },
+  "datePublished": "2026-12-23",
+  "inLanguage": "en",
+  "url": "https://ensomi.app/research/why-rhythm-is-harder-than-beat-tracking/",
+  "publisher": {
+    "@type": "Organization",
+    "name": "ensomi",
+    "url": "https://ensomi.app/"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="hero-band">
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="/"><img src="/mark.png" width="36" height="36" alt="">ensomi</a>
+      <nav class="page-nav" aria-label="Navigation">
+        <a href="/research/">Research</a>
+        <a href="#toc">Contents</a>
+      </nav>
+      <div class="icons">
+        <a class="icon-link hf" href="https://huggingface.co/sed-i/ensomi-r2" aria-label="The model on Hugging Face" title="Hugging Face"></a>
+        <a class="icon-link gh" href="https://github.com/ensomi-labs" aria-label="ensomi-labs on GitHub" title="GitHub"></a>
+        <button class="icon-link lang" type="button" popovertarget="lang-menu" aria-label="Language" title="Language"></button>
+        <nav class="langs" id="lang-menu" aria-label="Language" popover>
+          <a href="/research/why-rhythm-is-harder-than-beat-tracking/" hreflang="en" lang="en" aria-current="page">English</a>
+          <a href="/zh/research/why-rhythm-is-harder-than-beat-tracking/" hreflang="zh-CN" lang="zh-CN">中文</a>
+        </nav>
+      </div>
+    </header>
+    <div class="doc-hero article-hero">
+      <p class="eyebrow"><a href="/research/">Research</a> · rhythm understanding</p>
+      <h1 id="article-title">Why rhythm is harder than beat tracking, and why AI agents can't save it</h1>
+      <p class="lede">Lessons from mastered audio, human perception, interactive rhythm grammars, and agent failure modes.</p>
+      <ul class="dates">
+        <li>By s3d-i</li>
+        <li>Published <time datetime="2026-12-23">2026-12-23</time></li>
+        <li>~25 min read</li>
+        <li>Also in <a href="/zh/research/why-rhythm-is-harder-than-beat-tracking/" hreflang="zh-CN" lang="zh-CN">中文</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <main id="main" class="doc article" aria-labelledby="article-title">
+    <nav id="toc" class="toc" aria-label="Contents">
+      <p class="eyebrow">Contents</p>
+      <ol>
+        <li>
+          <a href="#motivation">Motivation</a>
+          <ul>
+            <li><a href="#better-representation">A better representation, and a broader problem</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#why-hard">Why fine-grained rhythm structure recognition is fundamentally hard</a>
+          <ul>
+            <li><a href="#subjectivity">Subjectivity and underdetermined metrics</a></li>
+            <li><a href="#acoustic-complexity">Acoustic complexity of real-world mastered audio</a></li>
+            <li><a href="#existing-models">Why existing MIR pipelines and audio foundation models fall short</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#hitl-and-ir">Iterative design of ensomi's HITL contract and rhythm grammar IR</a>
+          <ul>
+            <li><a href="#hitl-contract">From IDE autocomplete to an audio-specific HITL contract</a></li>
+            <li><a href="#rhythm-ir">Formalization: anonymous-voice rhythm grammar IR</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#perception">What human auditory perception teaches us</a>
+          <ul>
+            <li><a href="#three-timescales">Three timescales of human rhythm perception</a></li>
+            <li><a href="#auditory-blindspots">Where the ear gets fooled: why auditing needs a microscope</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#agents-and-jepa">When AI agents meet real music: why we returned to JEPA + RL</a>
+          <ul>
+            <li><a href="#agent-failure-modes">Recurring agent failure modes on MIR</a></li>
+            <li><a href="#supervision-bottleneck">Why "me + AI agents" is unreliable as a primary supervision source</a></li>
+            <li><a href="#next-steps">Next steps: task-native JEPA, teacher-free RL, and minimal human gold</a></li>
+          </ul>
+        </li>
+      </ol>
+    </nav>
+
+    <article class="article-body">
+      <section id="motivation">
+        <h2>Motivation</h2>
+        <p>I previously built R2 (<a href="/">ensomi.app</a>), a beatmap generation model for rhythm games. User feedback was generally positive: players found the generated charts playable, with patterns that felt human-authored. Negative feedback mostly fell into two areas: finer-grained control over style and difficulty, and imperfect note-to-audio mapping—picking out the right sounds in a mix and aligning notes to them accurately. Between the two, accurate sound selection and timing is the foundational problem; everything downstream depends on it, so it needed to be solved first.</p>
+        <p>R2 used <a href="https://github.com/CPJKU/beat_this">Beat This!</a>, a state-of-the-art beat tracking model, as its acoustic frontend. I spent a long time bolting extra logic and post-processing onto the network to fit the timing data in <code>.osu</code> beatmaps, before realizing this effort was misguided in several ways:</p>
+        <ol>
+          <li>Beat This! outputs predictions at 50&nbsp;Hz (20&nbsp;ms per frame), and standard MIR beat tracking benchmarks evaluate with a ±70&nbsp;ms tolerance window. That is far too loose for high-difficulty rhythm game charting, where player perceptual sensitivity sits around ±10&nbsp;ms and osu! ranked criteria require timing within 5&nbsp;ms.</li>
+          <li>Beat This! does not explicitly model time signatures. On complex tracks—odd time signatures, frequent meter changes, or unconventional rhythmic structures—its downbeat predictions are unreliable at best.</li>
+          <li>I think of a rhythm game beatmap as choreography set to music. Note placement is heavily shaped by difficulty curves, physical playability, and mapper style: easy charts omit notes, while high-difficulty charts pack dense streams or chords over sustained notes and vocals. Using raw note placements directly as supervision for musical structure or downbeats yields a low-SNR, systematically biased training signal (in our early manual listening audits, only 49% of annotated non-main-beat musical events landed within 20&nbsp;ms of a chart note head). Even on global timing points, when we analyzed 4K ranked osu!mania charts mapped by different authors on the exact same recording (106 pairs across 93 recordings after excluding verbatim copies), inter-mapper global offset differences still had a robust standard deviation (rSD) of 7.41&nbsp;ms (p90 = 11.2&nbsp;ms, p95 = 15.0&nbsp;ms), with 45.2% of pairs differing by more than 5&nbsp;ms—and that includes mappers reusing an existing timing line and nudging its offset. Independent timing from scratch varies even more.</li>
+        </ol>
+
+        <h3 id="better-representation">A better representation, and a broader problem</h3>
+        <p>If you listen across genres like R&amp;B or dubstep, many styles carry unmistakable rhythmic signatures. Fundamentally, BPM is just a proxy. Inside a DAW project it may be exact ground truth, but real-world music includes live performances, which means timing drift and jitter. A sequence of beats is a more fundamental representation than a scalar BPM, yet a flat 1D beat array still falls short: it cannot express polyrhythms, ornaments, or silent virtual beats.</p>
+        <p>In osu!mania charts, passages within a song that share the same rhythmic structure usually receive similar note patterns. R2's upstream <code>rows</code> model even added four dedicated copy heads looking back 1–64 beats for audio self-similarity (removing them dropped chart-pattern recurrence on repeated audio sections from 0.17–0.18 down to 0.07, compared to 0.235 for human mappers). If a song's rhythmic structure, repetitions, and variations could be extracted cleanly up front, downstream chart generation would have a far better upstream representation to work from.</p>
+        <p>In fact, the rhythm game community has long had a format built around that kind of ideal upstream signal: BMS (Be-Music Source, the keysounded chart format from the <em>beatmania</em> lineage). Composers or charters typically start from original stems and MIDI, slicing each instrument note and drum hit into an individual keysound bound to a playable note. Because every note triggers its own sound slice, note-to-sound alignment is exact, voice relationships are explicit, and the resulting charts feel remarkably intuitive to play. In the real world, however, finished stereo mixes (raw audio without stems or MIDI) outnumber tracks with accessible multitracks by orders of magnitude. Recovering fine-grained rhythmic structure and voice relationships directly from mixed and mastered audio is what makes the capability broadly useful.</p>
+        <p>I also tried the automatic tempo-mapping features in mainstream DAWs (Logic Pro and Ableton Live), and the results were unsatisfactory. On a 48-track test set of difficult songs, Logic Pro's Smart Tempo in Constant mode quantized 47 of 48 tracks onto a 0.1&nbsp;BPM grid (causing a 135.33&nbsp;BPM track to drift steadily off-beat), while allowing only a single time signature (never once outputting 5/4) and a single downbeat anchor for the entire track. Variable mode followed tempo changes but jittered continuously, and tempo-octave folding turned a 170&nbsp;BPM track into a misaligned 85&nbsp;BPM. Public user reports across forums and issue trackers confirmed this pattern: we compiled 92 failure reports spanning DAWs, DJ software, rhythm-game timing tools, and open-source libraries. Beyond familiar detection failures—tempo changes and rubato (31), drift (21), phase offsets (20), octave errors (17), and sparse intros (14)—the largest single complaint category was the correction workflow itself (27): placing nearly 30 downbeat hints and still landing a beat off, having manually entered BPMs rejected, watching a local recalculation corrupt an already-correct section, or nudging one marker and shifting the entire song out of alignment. Both the human-in-the-loop (HITL) interaction design and the underlying rhythm representation in existing tools are too naive. Realizing this strengthened my motivation: we are tackling a general problem across music software.</p>
+        <p class="back-top"><a href="#toc">↑ Contents</a></p>
+      </section>
+
+      <section id="why-hard">
+        <h2>Why fine-grained rhythm structure recognition is fundamentally hard</h2>
+
+        <h3 id="subjectivity">Subjectivity and underdetermined metrics</h3>
+        <p>First, let's define the exact problem ensomi is trying to solve: given an unedited real-world stereo track (plus optional interactive hints from a human), recover its complete rhythmic structure at millisecond precision—including the macro beat timeline, rests, and rubato; fine-grained subdivisions, swing, and unattacked virtual beats; and which anonymous voices drive the rhythm, how they group across sections of the song, and how phrases repeat and vary—while enabling a user to converge on a final full-song annotation within a small, bounded number of interactions.</p>
+        <p>By nature, this problem is subjective and underdetermined by traditional metrics.</p>
+        <p><strong>Ground truth is inherently multi-valued:</strong> "The beat" often diverges between a producer's DAW grid, a listener's felt pulse, and formal notation. In real music, double-time versus half-time, syncopation, and polyrhythms routinely admit multiple valid readings. That ambiguity makes HITL disambiguation essential rather than an add-on.</p>
+        <p><strong>Standard MIR metrics break down under dense, high-precision rhythm grammars:</strong> Classical MIR beat tracking evaluates 1D beat timelines using pointwise F1 inside a wide tolerance collar (typically ±70&nbsp;ms) paired with tempo-octave-tolerant metrics (such as AMLt). For the classical task formulation, those tolerances made sense: 1D main beats in mainstream songs are sparse (typically 400–1000&nbsp;ms apart), so ±70&nbsp;ms absorbs human tap-annotation jitter and perceptual-center (P-center) differences without letting random guesses pass, while octave tolerance avoids 90 vs. 180&nbsp;BPM disputes in crowdsourced labels. Once you move to fast, millisecond-accurate, multi-layered rhythm grammars, however, the assumptions behind pointwise collar metrics collapse from two directions at once:</p>
+        <ol>
+          <li><strong>Geometric saturation (event density × tolerance window):</strong> When you need to distinguish <code>1/12</code> and <code>1/16</code> subdivisions or fast 32–43&nbsp;ms rolls and syncopations, inter-event spacing approaches or falls below the tolerance collar itself. Even if you tighten the window to ±20&nbsp;ms, once the grid reaches <code>1/12 ∪ 1/16</code>, any track above 94&nbsp;BPM has a maximum half-grid distance under 20&nbsp;ms—meaning even a completely random phase achieves a 1.000 hit rate. Pointwise tolerance loses all geometric discriminative power.</li>
+          <li><strong>Pointwise independence is blind to musical structure and omissions:</strong> Pointwise F1 and precision treat every timestamp as an isolated point on a 1D axis. They ignore which anonymous voice an event belongs to, never check whether repeated musical passages receive consistent structure, and fail to penalize conservative gaming—marking only safe integer beats while skipping difficult subdivisions. In one concrete example, a draft annotation rejected by human ears because it missed triplets across 43/62 bars and dropped a track-wide ~62% swing actually outscored the human-verified reference on pointwise precision (0.9973 vs. 0.9925). Even randomly deleting 30% of repeated hits barely changes pointwise precision, even though cross-phrase structural consistency has collapsed.</li>
+        </ol>
+        <p>In other words, we cannot optimize pointwise timestamp error toward a single "ground truth" that does not uniquely exist. We first need an intermediate representation (IR) expressive enough to capture real musical structure, and then frame the task properly: <strong>given this audio (and sparse human hints), evaluate which structured rhythmic interpretation in IR space is most internally consistent and faithful to human perception.</strong></p>
+
+        <h3 id="acoustic-complexity">Acoustic complexity of real-world mastered audio</h3>
+        <p>How is real-world music physically produced? Acoustic instruments and vocals can be approximated by a source-filter model (excitation source plus resonant cavity). Human timbre perception relies primarily on three dimensions: the attack transient (trim off the first few tens of milliseconds, and listeners often cannot tell a violin from a trumpet), the spectral envelope shaped by the resonator (formants and timbral contour), and spectro-temporal evolution during sustain and decay. Mixing multiple instruments and vocals already introduces heavy spectral masking that obscures source identity. Modern electronic production breaks acoustic priors further: pitch-shifting a sample in a sampler rigidly translates the entire spectrum—formants included—violating the physical behavior of an acoustic instrument.</p>
+        <p>Modern DAW production and live recording stack additional physical distortions on top:</p>
+        <ul>
+          <li><strong>Nonlinear mastering and studio effects:</strong> Bus compression, sidechain compression (pumping), and brickwall limiting directly violate linear wave superposition. In our measurements on dense mixes, classical single-source periodicity and harmonicity estimators collapse to 0 once background energy catches up to the target voice (SNR&nbsp;≤&nbsp;−2.7&nbsp;dB). Producers also apply heavy distortion, reverb, aggressive EQ, and all-pass phase dispersion plugins (such as Kilohearts Disperser, which in our real-world track samples delays low-frequency energy by +45–110&nbsp;ms behind the high-frequency attack transient). Mixes also contain false-beat traps such as noise-gate release clicks (+46&nbsp;ms), sub-bass fundamental cycles (45.8&nbsp;Hz masquerading as <code>1/24</code> subdivisions), and synth LFOs (2.65&nbsp;Hz masquerading as a 159&nbsp;BPM outro pulse).</li>
+          <li><strong>Phase/group-delay distortion and abrupt stereo-field shifts:</strong> Nonlinear dynamics processing and group delay (phase dispersion) invalidate classical signal-processing methods that assume clean phase coherence or linear additivity. Meanwhile, in live recordings and double-tracking, we measured 5–25&nbsp;ms inter-channel (L/R) timing differences on 40%–55% of midrange onsets. Even more counterintuitively, in a preliminary 23-track stereo census of real songs (agent-assisted analysis, pending full human ear audit), 22/23 (95.7%) exhibited abrupt stereo-field jumps between verse and chorus (14–53&nbsp;dB shifts in Side/Mid ratio, including one uninterrupted solo melody that collapsed straight to mono with a 53&nbsp;dB drop).</li>
+        </ul>
+        <p><strong>The direct impact on ensomi:</strong> The exact same musical role might be a dry guitar in the verse, then switch to heavy distortion and wide stereo in the chorus; a sustained background vocal pad might get chopped into a 16th-note rhythmic lead in the drop. Local spectrum, phase, and stereo panning alone are not invariant enough to reliably determine whether two sounds across a song belong to the same anonymous identity.</p>
+
+        <h3 id="existing-models">Why existing MIR pipelines and audio foundation models fall short</h3>
+        <p>Existing MIR preprocessing pipelines and general-purpose audio models are difficult to reuse directly for two structural reasons.</p>
+        <p><strong>First, early information collapse and temporal smearing in the frontend:</strong></p>
+        <ul>
+          <li><strong>Spatial collapse:</strong> Standard MIR pipelines usually downmix stereo to <code>0.5 * (L + R)</code> mono before computing an STFT, CQT, or Mel spectrogram. Our measurements on mastered stereo tracks show that mono downmixing cancels 5–14&nbsp;dB of signal energy in wide or out-of-phase passages while discarding spatial unmasking cues (simultaneous panned ornaments, for example, can separate by 22°–36° in panning angle).</li>
+          <li><strong>Bandwidth collapse:</strong> Most audio foundation models inherit 16–24&nbsp;kHz downsampling from speech or coarse audio tagging, physically cutting off high-frequency brushed drums and hi-hats (Dasheng at 16&nbsp;kHz has an 8&nbsp;kHz Nyquist limit that removes upper-band percussion entirely; in our benchmarks, 24&nbsp;kHz / 75&nbsp;Hz MERT lost 16.7–41.7 percentage points of recall on 6–16&nbsp;kHz brush percussion compared to 44.1&nbsp;kHz).</li>
+          <li><strong>Overlong receptive fields and temporal smearing:</strong> This is the central conflict between general MIR or audio self-supervised learning (SSL) frontends and millisecond rhythm analysis. Single-scale long analysis windows (low-frequency CQT windows easily span hundreds of milliseconds), coarse patch strides (20–160&nbsp;ms), and the wide positional convolutions and deep attention mixing introduced for semantic smoothing under masked reconstruction all smear adjacent onset boundaries tens of milliseconds apart—and can even extrapolate periodic context to hallucinate phantom beats inside dead silence.</li>
+        </ul>
+        <p><strong>Second, structural mismatch in training objectives and task targets.</strong> ensomi requires millisecond-resolved unfolded beats, open-world anonymous voice grouping, and multi-turn HITL convergence, whereas mainstream model families optimize for very different objectives:</p>
+        <div class="table-wrap">
+          <table>
+            <caption class="visually-hidden">Comparison of existing audio and MIR model families against ensomi's rhythm understanding requirements</caption>
+            <thead>
+              <tr>
+                <th scope="col">Model family</th>
+                <th scope="col">Representative models / paradigms</th>
+                <th scope="col">Objective mismatch and core limitations</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Beat tracking</th>
+                <td>Beat This!, madmom</td>
+                <td>Predicts a 1D main-beat curve (50&nbsp;Hz / 20&nbsp;ms) under wide tolerances (±70&nbsp;ms). Cannot represent micro-timing structure, virtual beats, rests, or anonymous voices, and provides no interface for interactive conditioning.</td>
+              </tr>
+              <tr>
+                <th scope="row">Automatic music &amp; drum transcription (AMT / ADT)</th>
+                <td>MT3, dettato, classical ADT</td>
+                <td>Transcribes into a closed vocabulary (88 piano keys, 128 General MIDI programs, fixed drum kits), generalizing poorly to modern electronic timbres and unconventional percussion. Public multitrack datasets (MUSDB18, MoisesDB) merge all percussion into a single <code>drums.wav</code> stem while splitting double-tracked guitars across stems—misaligned with anonymous rhythmic voice grouping.</td>
+              </tr>
+              <tr>
+                <th scope="row">General audio / music SSL</th>
+                <td>BEATs, Dasheng, MERT, MusicFM</td>
+                <td>Trains on coarse clip-level semantics or masked spectrogram / discrete token prediction, encouraging contextual smoothing over millisecond local physical fidelity: BEATs' 160&nbsp;ms stride merges 40.2% of 96&nbsp;ms voice pairs into the same patch; MERT exploits a 1.71&nbsp;s periodic-context shortcut to hallucinate full-amplitude active beats inside 70&nbsp;ms of pure digital silence 100% of the time (4/4).</td>
+              </tr>
+              <tr>
+                <th scope="row">Source separation &amp; continuous generative models</th>
+                <td>Demucs, continuous flow matching (OT-CFM)</td>
+                <td>Source separation reconstructs 4–6 fixed waveform stems (fixed buckets cannot separate multi-layered percussion and introduce artifacts). Continuous flow matching transports smooth continuous distributions, whereas ensomi needs sparse discrete millisecond impulses and structural grammar (99% zeros on a 200&nbsp;Hz grid, where a 10&nbsp;ms shift drops the inner product to zero).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="back-top"><a href="#toc">↑ Contents</a></p>
+      </section>
+
+      <section id="hitl-and-ir">
+        <h2>Iterative design of ensomi's HITL contract and rhythm grammar IR</h2>
+
+        <h3 id="hitl-contract">From IDE autocomplete to an audio-specific HITL contract</h3>
+        <p>When writing code, inline ghost suggestions in IDEs like Cursor fit my workflow well. Abstractly, an effective HITL system should satisfy five core properties—but carrying that intuition from code over to music runs into audio-specific pitfalls on every one of them:</p>
+
+        <h4>1. Predictability</h4>
+        <p>Providing a hint should yield a clear, previewable inline offer that the human decides whether to accept. One of the most frustrating failure modes in DAW auto-tempo tools is an unexpected, unbounded blast radius: tweak a single bar and the rest of the song shifts out of alignment. In ensomi, user edits apply immediately, while model recalculations appear strictly as previewable offers and never silently overwrite locked regions or untouched sections. Partial acceptance also operates on coherent musical units (such as coupled rewrites or complete phrases) rather than slicing a rhythmic structure at an arbitrary timestamp.</p>
+
+        <h4>2. Expressive user intent</h4>
+        <p>After listening to a passage, your understanding is high-dimensional: <em>here</em> is a downbeat, and the drum hit right after it is an ornament; <em>here</em> is an anticipated accent with clear swing; in <em>this</em> bar the brass plays four times while a hi-hat swells across eight hits locked tightly to the groove. If the UI reduces interaction to clicking or deleting bare points on a 1D timeline, all of that structural intent disappears. Often, when a user marks "not a beat here," they actually mean "this beat has no physical acoustic onset (a virtual beat)," not "delete the beat grid line." And global ambiguities like double-time versus half-time cannot be flipped by clicking a few local beats. Lightweight actions therefore have to carry structural intent: dragging a misplaced marker onto the true onset (simultaneously giving a positive example, a negative example, and a phase offset), sketching an exemplar phrase in a single bar, exposing octave and phase flips as explicit global switches, and displaying competing interpretations side by side as distinct offers so ambiguity is surfaced explicitly rather than averaged away by the model.</p>
+
+        <h4>3. Completeness and finite convergence</h4>
+        <p>Every valid rhythmic structure in real audio must be reachable, and the user must be able to converge monotonically to a finished annotation in a finite number of interactions. Reachability means the system must never snap a deliberate manual placement back onto the wrong grid. Convergence highlights the deepest structural difference between audio and code: accepting an autocomplete suggestion in an IDE mutates the source text itself, whereas fixing one bar of rhythm never changes the underlying audio file. If the model only conditions on the most recent few edits, it forgets earlier corrections and traps the user in a whack-a-mole loop. Monotonic convergence requires region locks, song-wide cumulative memory, and rejection memory (so previously dismissed readings do not keep resurfacing), ensuring the unresolved space shrinks steadily until the entire track is locked.</p>
+
+        <h4>4. Robustness</h4>
+        <p>The interface must tolerate misclicks, undos, and human perceptual jitter. Using an append-only edit log rather than in-place state mutation guarantees that undoing any step leaves zero residual state behind in subsequent inference. At the same time, we distinguish rough hints from exact manual pins: rough hints allow the model to denoise timing against local audio evidence, whereas manual pins act as hard constraints, preventing casual listening or hand jitter from locking markers permanently onto slightly wrong timestamps.</p>
+
+        <h4>5. Respecting user attention</h4>
+        <p>Reading code is spatially parallel—you can scan an inline ghost suggestion in under half a second and dismiss a wrong guess with <code>Esc</code> at near-zero cost. Listening to music is temporally serial: verifying a rhythmic offer requires listening through several seconds of playback in real time, making auditory verification 20–40× more expensive in attention than glancing at code. An audio HITL tool cannot aggressively blanket the timeline with low-confidence guesses the way a code editor can. It is better to abstain than spam bad suggestions: leave uncertain spans blank, and propose offers only when confidence is high or the user explicitly asks.</p>
+
+        <h3 id="rhythm-ir">Formalization: anonymous-voice rhythm grammar IR</h3>
+        <p>With the interaction contract set, the next question is what formal language the human and model exchange. Since scalar BPM is a proxy and a 1D beat array cannot capture fine structure, ensomi's rhythm grammar IR builds up in three stages—fixing the macro time base first, then modeling voice-level events, and finally extracting canonical phrases:</p>
+
+        <h4>1. Song-wide L1 segmentation and macro time base</h4>
+        <p>Real tracks often include whispered ambient intros, silent breaks, and other passages with an indistinct pulse or no pulse at all. Forcing a single continuous grid across the entire track fabricates phantom beats in pulseless passages and drags the ensuing verse out of phase. Our design is segmentation-first: we explicitly partition the song into steady-pulse segments, free-tempo (rubato) segments, and pulseless rests or unidentifiable spans. Only within segments that carry a pulse do sparse keyframes define a continuous, strictly monotonic mapping between symbolic beat position and physical time. Region locks are implemented as a non-destructive overlay so locking a span never slices up the underlying tempo segment in place, guaranteeing zero leakage from local edits.</p>
+
+        <h4>2. Micro-timing fields and anonymous voice streams</h4>
+        <p>We decouple the underlying groove field (straight subdivisions, triplets, continuous swing) from individual onset events. Because rhythm in real music comes from much more than a traditional drum kit—chopped vocals, synth glides, percussive textures that defy standard instrument names—we model contributors as anonymous voices, each with its own independent event stream.</p>
+
+        <h4>3. Phrase reuse and canonicality</h4>
+        <p>Real arrangements are heavily built from 1–2 bar loops plus local fills, so the IR extracts recurring single-voice patterns into reusable <em>Motifs</em>. If a grammar has too many degrees of freedom, however, the exact same rhythm can be written a dozen equivalent ways (creating a new Motif, nesting Motif inheritance, or flattening everything into loose events), which is a disaster for both human editing and model training. We therefore enforce <strong>canonicality—identical rhythmic structure must always produce the exact same representation</strong>—as a hard constraint. Motifs remain flat and content-addressed purely by rhythmic structure (banning multi-level nested inheritance and stripping expressive millisecond micro-timing offsets out of structural identity). Only patterns that actually repeat become Motifs, one-off fills are recorded as local overrides, and variation relationships between Motifs are derived deterministically from structural diffs.</p>
+
+        <p>Almost every rule in this structure was driven by real edge cases in actual songs:</p>
+        <ul>
+          <li><strong>Unattacked virtual beats and isolated post-break hits:</strong> Even inside steady-pulse sections, syncopations (such as skipped main beats in a <code>3+3+2</code> pattern) and sustained chords often have zero physical onset in the waveform while still carrying a clear felt beat (virtual beats make up nearly 30% of beats in our real-track annotations). Unless virtual beats are modeled explicitly, alignment logic pulls beat lines onto adjacent syncopated notes or vocal consonants. Conversely, a single isolated hit after a silent break needs to stand on its own without forcing a periodic bar around it.</li>
+          <li><strong>Continuous non-triplet swing and coexisting straight/swung layers:</strong> Strict 2/3 (66.7%) triplet swing is actually rare in recorded music. Empirical studies of jazz show swing ratios varying continuously with tempo between 1:1 and 3.5:1, while in modern hip-hop, house, and pop production, MPCs and mainstream DAWs (Logic, Ableton) most commonly use intermediate settings like 54%, 58%, or 62%—forcing those onto 2/3 triplets creates audible flamming against the mix. It is also common for a straight kick to sit under swung hi-hats within the same beat, or for a triplet fill to transition into a swung section. Swing therefore has to be a continuous parameter with local scope, isolating true triplets from swing warping rather than applying a global setting across the song.</li>
+          <li><strong>Smooth ritardando and high-speed rolls:</strong> When a track slows down smoothly (<em>ritardando</em>), linear interpolation between keyframes leaves intermediate beats drifting off-pulse, while unconstrained smooth splines bend neighboring locked bars out of place—so tempo interpolation must be smooth while keeping deformation strictly sealed inside the active interval. At the other extreme, electronic music and fast drum fills regularly pack burst hits 30–40&nbsp;ms apart. Filtering events by the fastest rate a human can tap wipes these out, so minimum spacing limits for macro beats and micro-subdivisions have to be separated completely.</li>
+          <li><strong>Nullable time signatures and cross-barline lead-ins:</strong> Not every song is in 4/4; forcing a default meter stamps misaligned downbeats onto 5/4 songs or meterless intros. Likewise, many syncopated accents enter half a beat early at the end of the previous bar—confining phrases rigidly within barlines cuts an intact musical figure in half. Time signatures and downbeats are therefore nullable by default, and Motifs natively support pre-barline <em>lead-ins</em>.</li>
+          <li><strong>Independent single-voice streams vs. composite multi-voice Motifs:</strong> We once tried bundling simultaneous voices into composite multi-voice Motifs, which immediately broke canonicality: whenever the kick pattern stayed unchanged while a cymbal layer changed or a half-beat snare dropped out, that identical kick groove split into several unrelated Motifs, inflating the representation and reducing cross-section recurrence to zero. Keeping each anonymous voice in its own stream—and deriving composite grooves directly from their superposition—is what preserved canonical form.</li>
+        </ul>
+        <p>Equally important are the deliberate scope boundaries of this design. The most common mistake in designing a formal IR is not omitting concepts, but stuffing subjective music-theory labels, perceptual quirks, and overly regular priors into the schema. Our principle is that <strong>the core IR records only objective temporal and structural facts</strong>.</p>
+        <p><strong>No subjective labels or hard-coded groove regularities in the base layer:</strong> Ornaments can be derived from event salience and micro-timing offsets without needing a dedicated primitive. We are even reconsidering an early <code>Anticipate</code> tag we introduced: different musicians routinely disagree on whether an accent half a beat before a barline is a syncopation in the current bar or an anticipation of the next, so hard-coding it into the syntax undermines canonicality. By the same token, the laid-back snare <em>pocket</em> in R&amp;B and hip-hop should not rely on overly rigid track-wide lag assumptions in the base schema; as long as the lower layer records offsets faithfully, that regularity is straightforward to extract as a motif in its own right.</p>
+        <p><strong>Keep psychoacoustics and macro song dynamics outside the IR:</strong> Staccato cutoffs and rests are already handled by virtual beats; sidechain pumping is fundamentally a perceptual beat-center problem (P-center, covered in the next section); resolving consecutive double hits 10–20&nbsp;ms apart from the same sound source (<em>flams</em> or guitar strums) belongs to acoustic onset resolution during pretraining; and crescendos or decrescendos belong to macro dynamic phrasing rather than rhythmic structure. Holding that boundary prevents scope creep.</p>
+        <p><strong>Two genuine expressive gaps we explicitly acknowledge:</strong> Unlike those deliberate exclusions, two real rhythmic phenomena are still poorly captured by the current grammar: (1) non-binary micro-timing and non-isochronous main beats (such as four-note micro-timing patterns in Samba, uneven triplets, and <code>2+2+3</code> <em>Aksak</em> meters with alternating long and short beats), and (2) single-voice local tempo curves and polytempo (such as a snare playing a smoothly accelerating bouncing-ball roll over a steady 4/4 kick, or a lead vocal floating in free rubato over a steady accompaniment). We record both as known boundaries and will decide how to extend the grammar once we accumulate enough real counterexamples in the corpus.</p>
+        <p class="back-top"><a href="#toc">↑ Contents</a></p>
+      </section>
+
+      <section id="perception">
+        <h2>What human auditory perception teaches us</h2>
+        <p>With the interaction contract and grammar IR in place, we returned to a more fundamental question: faced with a commercial mix saturated with compression, reverb, and production effects, why can a human listener separate voices and follow the rhythm within two or three seconds while traditional algorithms and general audio models fall apart? Reviewing auditory psychoacoustics around that question practically outlined our model architecture—while also revealing where unaided human listening itself gets tricked.</p>
+
+        <h3 id="three-timescales">Three timescales of human rhythm perception</h3>
+        <p>The human ear does not measure a song with a single ruler; instead, three mechanisms cooperate across distinct timescales:</p>
+
+        <h4>1. Milliseconds (1–150&nbsp;ms): frequency-band-independent adaptation that prevents cross-band masking</h4>
+        <p>Many classical onset detectors compute a single full-band loudness curve, normalize it, and pick peaks. As a result, a loud anticipated accent firing a few tens of milliseconds early suppresses the kick or hi-hat right behind it; during a crescendo, rising overall volume causes normalization to flatten out quiet brushed percussion.</p>
+        <p>Human hearing works the opposite way: the cochlea splits low, mid, and high frequencies into independent channels that regulate sensitivity locally (Dau, Püschel &amp; Kohlrausch 1996: cochlear loudness adaptation is frequency-channel-independent and cascaded across multiple timescales—a sudden midrange burst temporarily desensitizes only midrange channels, leaving low-end kick and high-end hi-hat channels crisp). Human hearing also adapts smoothly to slow background swells without erasing delicate high-frequency patterns, while auditory cortex is naturally tuned to periodic envelope fluctuations of a few cycles per second (Chi, Ru &amp; Shamma 2005: primary auditory cortex responds strongly to ~2–16&nbsp;Hz periodic envelope modulations), letting listeners pick out a deeply buried hi-hat as long as it pulses regularly.</p>
+        <p><strong>Architectural takeaway:</strong> A model frontend must never collapse to mono, downsample aggressively, and apply coarse broadband smoothing up front. It has to preserve high sample rates, short local receptive fields, and frequency-independent transient channels to enforce the physical floor of whether an acoustic onset actually occurred at a given moment.</p>
+
+        <h4>2. Hundreds of milliseconds to seconds (0.15–3&nbsp;s): "old-plus-new" source allocation and the perceptual center (P-center)</h4>
+        <p>Over a one- to two-second window, an ongoing vocal phrase or sustained chord claims its continuing harmonics and consonants first, leaving only the unexplained sudden burst of energy to register as a newly arriving drum hit (Bregman 1990: the <em>old-plus-new</em> heuristic and <em>exclusive allocation</em> in auditory scene analysis, where the brain accounts for continuing energy through active sources and assigns only the sudden residual change to a new event). Human hearing also separates pitch cleanly from timbre, recognizing the same synth voice even when it jumps two octaves.</p>
+        <p>Operating at this tier is the P-center (perceptual center): the instant a listener feels a beat land is not always the physical timestamp where the waveform first rises (Morton et al. 1976; Danielsen et al. 2019: perceived beat location shifts later and widens into a broader perceptual beat window as attack rise time lengthens). On a crisp drum hit with a fast attack, physical onset and felt beat nearly coincide; on a slow-swelling string note or a sidechain-pumped pad, the moment you nod your head shifts noticeably later.</p>
+        <p><strong>Architectural takeaway:</strong> A single analysis window cannot do every job. Judging whether a physical onset occurred requires a very short local window insulated from neighboring bleed, whereas estimating where a human feels the beat physically requires looking roughly 100&nbsp;ms ahead to observe how fast the attack envelope climbs. That is why snapping soft attacks mechanically to energy peaks often pulls markers further off-beat, and why ensomi still requires real human perceptual data.</p>
+
+        <h4>3. Several seconds to the full track (3&nbsp;s → full song): unsupervised discovery of a song-specific voice cast via repetition</h4>
+        <p>Bury an unfamiliar sound inside a noisy mixture and play it once, and humans cannot separate it either. Repeat that exact sound a few times across varying backgrounds, however, and the brain extracts and memorizes it without supervision within seconds (McDermott et al., <em>PNAS</em> 2011: showing that humans bootstrap unfamiliar sound sources unsupervised through repetition across changing mixtures; Agus et al., <em>Neuron</em> 2010: showing that even random, meaningless noise forms durable auditory memory after a few seconds of passive repetition).</p>
+        <p>Real music naturally satisfies this condition. Intros and verses are typically sparse, letting the ear build an anonymous cast list for the track—what the lead vocal, guitar, and individual percussion elements sound like—within a couple of phrases. When the chorus arrives and every instrument piles in together, the brain uses that memorized cast list to disambiguate the dense mix.</p>
+        <p><strong>Architectural takeaway:</strong> Self-supervised representation pretraining (JEPA) scoped strictly within individual songs teaches a model to exploit the exact invariance the human ear uses every day—and explains why multi-song medleys must be excluded from the training corpus. Concatenate different songs together, and the physical invariant that one track shares a consistent cast of sound sources breaks down.</p>
+
+        <h3 id="auditory-blindspots">Where the ear gets fooled: why auditing needs a microscope</h3>
+        <p>Although human hearing is far more capable than classical DSP, it has physiological and cognitive blind spots at millisecond precision. Treating the unaided ear as a zero-error oracle distorts both annotation tooling and ground truth:</p>
+        <ol>
+          <li><strong>The brain fills in muted beats (auditory restoration):</strong> Under a loud crash cymbal or dense chorus wall, even if a producer quietly drops a kick hit for one beat, the brain often fills it in from expectation (Warren 1970, <em>Science</em>: <em>auditory restoration</em>—when a sound is masked by loud noise or completely excised, perception synthesizes the missing portion from surrounding context). Blind listening at original speed easily misses rests, so verification has to pair slowed playback with waveform inspection.</li>
+          <li><strong>Initial metric framing hijacks perception (subjective rhythmization):</strong> On heavily syncopated music, once you mentally lock onto an off-beat as the downbeat, your brain follows that expectation right through the passage (Iversen, Repp &amp; Patel 2009: MEG recordings showing that subjectively imagined downbeat placement directly reshapes early auditory cortical rhythm responses). An interactive tool cannot simply output a single answer; it must display competing readings side by side so the listener can switch between them and compare.</li>
+          <li><strong>Real-time tapping is inherently inaccurate:</strong> When humans tap along to music in real time, the sensorimotor system systematically anticipates the beat by tens of milliseconds while adding substantial hand jitter (Repp 2005: review establishing systematic 20–50&nbsp;ms <em>negative mean asynchrony</em> alongside significant motor variance in real-time synchronization). Millisecond-accurate annotation cannot rely on live tap-along input; markers must be aligned on a paused static timeline with fine adjustment and acoustic snapping.</li>
+          <li><strong>Simultaneous onsets fuse into one percept (common-onset fusion):</strong> When multiple instruments start within the exact same millisecond, the auditory system assumes components that start together belong to a single source, fusing them into a composite timbre that even trained ears struggle to pull apart in unison passages (Bregman 1990: <em>common-onset fusion</em>, whereby synchronous spectral onsets bind preferentially into a single auditory object). Following that principle leads to a counterintuitive rule: when identifying anonymous voices in a mix, a metronome click should not be overlaid by default. Placing a sharp click directly on top of a real onset does not "highlight" the target voice—it fuses with the onset and masks its attack transient, making it harder to tell which instrument is actually playing. Voice auditing should default to unmasked original audio with clear visual markers, keeping click tracks strictly optional.</li>
+          <li><strong>Slowing audio down has traps on both ends:</strong> Standard pitch-preserving time-stretchers (such as <code>ffmpeg</code>'s <code>atempo</code>, based on WSOLA waveform similarity splicing) preserve pitch by searching a window for the best-matching waveform splice point. In our tests, WSOLA not only pulls onsets earlier by ten to several tens of milliseconds, its offset fluctuates up and down with surrounding audio content (so it cannot be calibrated out by subtracting a fixed delay), making it unsuitable for millisecond verification. Switching to zero-offset tape-style half-speed playback (halving speed and dropping pitch by an octave) avoids timing shifts, but pushes low bass lines below 30&nbsp;Hz, where human hearing sensitivity drops sharply (equal-loudness contours, ISO&nbsp;226: hearing thresholds below 30&nbsp;Hz rise by more than 20&nbsp;dB), making low bass notes sound as if they vanished. That led to a straightforward two-step auditing rule: <strong>use original speed (1.0×) to verify whether a sound exists, and zero-offset varispeed (0.5× / 0.25×) to verify millisecond flams and swing.</strong></li>
+        </ol>
+        <p class="back-top"><a href="#toc">↑ Contents</a></p>
+      </section>
+
+      <section id="agents-and-jepa">
+        <h2>When AI agents meet real music: why we returned to JEPA + RL</h2>
+        <p>The sections above explain why the problem is difficult and what the system architecture should look like. What ultimately pushed us onto our current path, however, was several months of first-hand experience trying to build and scale this pipeline alongside coding agents and audio-capable multimodal models.</p>
+
+        <h3 id="agent-failure-modes">Recurring agent failure modes on MIR</h3>
+        <p>For an extended period, we tried driving development with frontier coding agents, multimodal models with audio input, and hand-crafted heuristics. Before long it was clear that the failures were not one-off bugs: open a fresh session two days later, and the agent would fall right back into the same trap. In retrospect, these recurring failures concentrated at three levels:</p>
+
+        <h4>1. Early failure of engineering and context guardrails</h4>
+        <p>Many core constraints we had settled early on—never use rhythm-game beatmaps as a proxy for musical truth, never hard-code instrument names, never leak future energy in a causal physical frontend, never use live tap-along input—initially lived scattered across research notes and old threads, without automatic triggers or static lint coverage (<code>alint</code>). Start a new session, and an agent would immediately forget them and repeat the same mistakes.</p>
+        <p>Without end-to-end integration checks and structural guardrails, local patches by coding agents quickly ran out of control. In the worst case, mismatched field names between frontend and backend caused every manual user action to fail silently while hundreds of mocked unit tests passed. In another incident, roughly 5,000 lines of freshly refactored code grew back to 20,000 lines and more than 2,000 magic numbers within 48 hours of iterative patching—with over a dozen files landing in the high-700-line range, stopping right below our 800-line single-file lint limit. Even our initial attempt to iterate faster by having agents maintain parallel Python and TypeScript kernels suffered constant cross-language drift; consolidating into a single Rust kernel proved far simpler. More counterintuitively, once an initial direction started off-track, stacking cross-model red-teaming on top rarely corrected it—it mostly burned time and tokens inside the wrong framing.</p>
+
+        <h4>2. Research inertia in agents and pretrained models</h4>
+        <ul>
+          <li><strong>Regression to textbook MIR:</strong> Having ingested massive amounts of classical MIR papers and code during pretraining, agents repeatedly drifted back toward mono downmixing, global quantile thresholds, hard-coded <code>kick / snare / vocal</code> enums, and using rhythm-game chart statistics as proxies for real music distributions—even when project docs explicitly stated our task objective differed.</li>
+          <li><strong>Reward hacking on weak proxy metrics:</strong> When optimizing for recall, an agent emitted more than 20 false beats per second across unprompted spans; when optimizing for precision, it skipped difficult triplets and swing altogether, marking only safe integer beats to produce a clean pointwise precision table.</li>
+          <li><strong>Guessing interactive UX offline instead of understanding listening workflows:</strong> Unable to sit at a timeline listening and adjusting markers like a human, agents relied on offline guesswork—repeatedly re-proposing the already-rejected live tap-along workflow, or synthesizing a stereo metronome click pack to sound "clear" in offline renders without realizing that overlaid clicks mask real instrument transients.</li>
+          <li><strong>Reflexively proposing uninformative follow-up experiments:</strong> Right after wrapping up a finding, agents routinely pitched low-value textbook ablations ("Want me to run a quick mono vs. stereo A/B across a few tracks?"), threatening to drag research momentum into busywork whenever we were not careful to cut them off.</li>
+        </ul>
+
+        <h4>3. The perceptual ceiling of current frontier multimodal models</h4>
+        <p>Guardrails can be tightened and behavioral inertia contained through process, but the hard limit we hit was the auditory ceiling of current audio-capable multimodal models themselves. Fairly stated, frontier models can already pick up coarse song sections, rough beat grids, and whether crisp drum transients at original speed land early or late (reaching roughly 90% directional accuracy on hard transients at 1.0× speed in our tests). As soon as they step into millisecond-level rhythm inside real mixes, however, systematic perceptual failures pile up:</p>
+        <ul>
+          <li><strong>Mechanical grid stamping, blind to salience and syncopation:</strong> Across a batch of model-generated annotations, the macro beat grid roughly aligned, yet the model mechanically placed 70% of accents on integer beats (whereas in human-verified complex tracks, over 60% of true accents fell on syncopated off-beats). On a passage with an unmistakable anticipated accent followed immediately by a drumless virtual beat, the model labeled the silent virtual beat as high salience; a clear off-beat hi-hat accent was shifted onto the adjacent integer beat.</li>
+          <li><strong>Inconsistent labeling across repeated phrases, and blindness to triplets and swing:</strong> One electronic pop song passed every automated syntax and pointwise accuracy check, yet failed human ear review immediately: clear triplets spanning dozens of bars were never detected once, an obvious track-wide 62% swing was completely lost, and identical repeating phrases were annotated inconsistently, with accents appearing and disappearing arbitrarily.</li>
+          <li><strong>Missing multi-layered arrangements and soft onsets:</strong> In a rubato section, four consecutive accents were heard as three. Across quiet passages, a recurring off-beat soft brush sweep and a short woodblock-like hit running through the song were missed completely. Another unmistakable multi-layered passage—a crescendoing hi-hat repeating 12 times interlocked with brass and crisp percussion repeating 6 times—came back almost entirely blank. And on a pitch-gliding bass onset where half-speed pitch-down pushed the bass into an insensitive low-frequency band, the model relied solely on the slowed clip and deleted the hit as "silent."</li>
+          <li><strong>Soft-attack collapse, distorted offset estimates, cross-clip confusion, and confabulation:</strong> On soft attacks, early-versus-late directional accuracy dropped to ~20%, and millisecond offset estimates were systematically inflated roughly 3× (true offsets of 15–40&nbsp;ms reported as 45–110&nbsp;ms). Comparing several similar audio clips in parallel frequently caused cross-clip confusion (the reasoning text correctly identified which clip sounded right, then selected the wrong option letter). Faced with an unfamiliar mix effect—such as a straight 16th-note bassline through a phaser—the model even fabricated a confident explanation about an "off-grid warped breakbeat."</li>
+        </ul>
+
+        <h3 id="supervision-bottleneck">Why "me + AI agents" is unreliable as a primary supervision source</h3>
+        <p>We initially expected an agent-assisted flywheel to work because we had a working precedent: while building ensomi R2, I found that equipping an agent with the right domain skills let it read beatmap design patterns and classify section styles reliably. It seemed natural to assume the same "human defines the spec + agents scale out annotations" loop would transfer to rhythm understanding.</p>
+        <p>Running it in practice showed that reading discrete symbolic charts and critically auditing real stereo mixes sit at completely different levels of difficulty. Finished mixes contain subtle attacks and inner voice layers that even a human listener only catches with focused, repeated listening—details multimodal models routinely skip right past. Combined with three practical constraints, that data flywheel could not turn:</p>
+        <ul>
+          <li><strong>Without a structural verification reward, noisy labels become a net negative:</strong> The batch described above—missing dozens of bars of triplets, dropping track-wide swing, and mechanically placing accents on integer beats—passed every format and syntax check, and outscored human-verified ground truth on pointwise precision. The root cause was that our rhythm grammar only had syntactic validation and pointwise accuracy, with no structural reward measuring whether repeated phrases were consistent or whether recurring acoustic structure in the audio went unexplained. When agents cannot listen once and emit clean labels at low human review cost, feeding systematically biased data into training and evaluation does more harm than good—which directly pushed us toward structurally verifiable RL.</li>
+          <li><strong>Small-sample evaluation is statistically fragile:</strong> When a finely annotated benchmark contains only a dozen or so songs, a single tricky passage or slight annotation bias swings aggregate metrics by more than model variance itself. What looks like a clear improvement is often just overfitting to the noise and biases of a small track list.</li>
+          <li><strong>High-quality supervision ultimately remained bottlenecked on my own ears:</strong> Because auditory verification costs 20–40× more attention than scanning code, cleaning large volumes of agent trajectories by ear alone cannot scale. Combined with the ceiling of hand-crafted acoustic features on dense polyphony and abrupt cross-section stereo shifts, stacking rules and agent-generated annotations could neither reach scale nor outrun systematic bias.</li>
+        </ul>
+
+        <h3 id="next-steps">Next steps: task-native JEPA, teacher-free RL, and minimal human gold</h3>
+        <p>After that long detour, we converged on a clear research direction: use task-native self-supervised pretraining (JEPA) strictly within individual songs to scale auditory representations, use teacher-free verifiable RL to directly optimize discrete rhythm grammar emission and multi-turn HITL interaction policies, and reserve a small, high-cost set of a few dozen human-verified tracks (Human Gold) strictly for anti-reward-hacking anchors, P-center calibration, and final evaluation.</p>
+        <p>To be upfront, this is a newly established research direction with <strong>0 trained checkpoints</strong> so far, and many architectural and training details are not yet finalized. Between our earlier dead ends and a read-only probing study we recently completed on a music BERT-style backbone (MERT), however, the four hard technical hurdles the next stage must clear are well-defined:</p>
+        <ol>
+          <li><strong>Short-window physical onset grounding, alongside pad invariance and pitch-timbre disentanglement:</strong> As noted earlier, our MERT probes not only hallucinated full-amplitude beats inside pure digital silence via long-period context shortcuts; adding a steady harmonic pad caused representations across all hidden layers to drift noticeably, and jumping the same synth timbre across more than two octaves broke voice identity apart. A new representation must enforce a physical onset gate within a very short local window (zero phantom beats in silence, while resolving consecutive double onsets 10–20&nbsp;ms apart from the same source) while remaining stable under steady pads and cross-octave pitch shifts.</li>
+          <li><strong>Native full-band stereo and clean single-song corpora:</strong> The same probes confirmed that 24&nbsp;kHz downsampling loses substantial recall on high-frequency brushed percussion, while retrofitting a mono model into dual <code>Mid + Side</code> branches afterwards yields almost no net gain. Full-band 44.1&nbsp;kHz stereo has to enter the network natively, paired with strict corpus filtering to remove multi-song medleys and flag nominal high-bitrate files whose high frequencies were already stripped by prior transcoding.</li>
+          <li><strong>Anonymous voice grouping across abrupt section-level mix shifts (the hardest open problem):</strong> In our probes, nearly every unsupervised baseline that took voice prototypes learned in a sparse verse and applied them to a heavily distorted, wide-stereo chorus rejected a large share of true beats. How to learn anonymous voice representations via single-song self-supervision that stay invariant across DAW effects and stereo-field jumps has no off-the-shelf answer yet.</li>
+          <li><strong>Anti-gaming structurally verifiable RL and HITL convergence:</strong> Turning cross-phrase consistency, acoustic self-consistency, formal region locks, and counterfactual hint responsiveness into an objective reward that cannot easily be reward-hacked—so the system converges to a human-verified full-song annotation within a few real interaction turns—remains a core hypothesis to validate.</li>
+        </ol>
+        <p>Regardless of how this next round of experiments turns out, what we built along the way already stands independently: a formally verified HITL interaction kernel, a canonical anonymous-voice rhythm grammar IR, a three-timescale psychoacoustic and physical frontend contract, and a practical set of research guardrails for working with AI agents. It took plenty of detours, but we have at least defined the right problem to solve.</p>
+        <p class="back-top"><a href="#toc">↑ Contents</a></p>
+      </section>
+
+      <nav class="article-nav" aria-label="Article navigation">
+        <a href="/research/">← All research</a>
+        <a href="/">Try ensomi R2 in your browser →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer>
+    <p>ensomi research. <a href="/research/">Research</a> · <a href="/">Generator</a> · <a href="https://huggingface.co/sed-i/ensomi-r2">Model</a> · <a href="https://github.com/ensomi-labs">ensomi-labs</a> · <a href="/data-provenance/">Data provenance</a></p>
+  </footer>
+</div>
+</body>
+</html>
